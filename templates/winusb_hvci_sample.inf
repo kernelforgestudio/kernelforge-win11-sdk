@@ -1,0 +1,27 @@
+; KernelForge Reference Windows 11 HVCI-Safe WinUSB INF Template
+; Full automated package & x64 C++ bridge synthesis: https://kernelforge-studio.pages.dev/
+[Version]
+Signature   = "$Windows NT$"
+Class       = USBDevice
+ClassGUID   = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider    = %ManufacturerName%
+CatalogFile = KernelForgeWinUSB.cat
+DriverVer   = 12/03/2026,2.1.0.0
+PnpLockdown = 1
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+[Standard.NTamd64]
+%DeviceName% = USB_Install, USB\VID_1209&PID_0001
+[USB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+[USB_Install.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+[USB_Install.HW]
+AddReg = Dev_AddReg
+[Dev_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{9F543223-CCE0-49A1-9E3A-6A7C1D4F0001}"
+[Strings]
+ManufacturerName = "Your Hardware Engineering Team"
+DeviceName       = "Custom Win11 HVCI-Safe USB Device"
